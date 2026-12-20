@@ -2,16 +2,20 @@
 
 import os
 
-EXCUSE = (
-    "Sorry boss, I can't come in—my immune system called in sick, my "
-    "thermometer is screaming, and my bed refuses to release the hostage."
+LINE = (
+    "Sorry, boss \u2014 I sneezed so hard my soul left, "
+    "saw my inbox, and filed for sick leave too."
 )
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(EXCUSE)
+    assert 1 <= len(LINE) <= 160, len(LINE)
+    # The judge harness provides /output; fall back to the cwd for local runs.
+    out_dir = "/output" if os.path.isdir("/output") else "."
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(LINE)
+    print(LINE)
 
 
 if __name__ == "__main__":
